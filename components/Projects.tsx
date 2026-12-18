@@ -106,16 +106,6 @@ const projectsData = [
 const isRealUrl = (url: string) =>
   Boolean(url) && !/^https?:\/\/(www\.)?(demo\.com|github\.com)\/?$/.test(url)
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-}
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-}
-
 const Projects = () => {
   const [showAll, setShowAll] = useState(false)
   const visibleProjects = showAll ? projectsData : projectsData.slice(0, 6)
@@ -129,13 +119,7 @@ const Projects = () => {
           description="Pilihan proyek yang menunjukkan keahlian lintas teknologi — dari infrastruktur Linux & jaringan hingga aplikasi desktop dan web."
         />
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {visibleProjects.map((project) => {
             const hasRepo = isRealUrl(project.githubUrl)
             const hasDemo = isRealUrl(project.demoUrl)
@@ -143,7 +127,10 @@ const Projects = () => {
             return (
               <motion.article
                 key={project.id}
-                variants={cardVariants}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.35 }}
                 whileHover={{ y: -6 }}
                 className="border-glow group relative flex flex-col overflow-hidden rounded-2xl border border-border surface"
               >
@@ -229,7 +216,7 @@ const Projects = () => {
               </motion.article>
             )
           })}
-        </motion.div>
+        </div>
 
         {projectsData.length > 6 && (
           <div className="mt-10 flex justify-center">
