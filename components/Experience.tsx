@@ -7,17 +7,17 @@ import SectionHeading from "./SectionHeading"
 const experiencesData = [
   {
     id: 1,
-    position: "Software Developer Intern",
+    position: "Backend & DevOps Engineer Intern",
     company: "PT. Exempli Gratia Indonesia (EGDev)",
     type: "Magang • 40+ Hari Kerja",
     period: "Mei – Juli 2026",
     location: "Tasikmalaya, Jawa Barat",
     highlights: [
-      "Merancang antarmuka aplikasi (UI/UX) yang responsif dan mudah digunakan.",
-      "Mengembangkan fitur dan fungsionalitas aplikasi web produksi.",
-      "Memanfaatkan AI untuk mempercepat alur pengembangan dan penyelesaian tugas (Nilai Evaluasi Akhir: 89,54).",
+      "Membangun backend API platform Container-as-a-Service (EGCloud) multi-tenant dengan NestJS 11, Prisma 7, PostgreSQL, Redis, dan BullMQ untuk orkestrasi deployment 1-klik via Dokploy API (template, Docker image, dan repo Git).",
+      "Mengotomasi provisioning subdomain HTTPS (Cloudflare + Traefik), custom domain, sistem billing PAYG (Duitku), serta backup/restore volume (SeaweedFS).",
+      "Mengembangkan @egcloud/mcp (MCP server berbasis TypeScript) agar asisten AI dapat memantau log/metrik, mengelola lifecycle, dan men-deploy layanan secara aman via scoped API token.",
     ],
-    skills: ["UI/UX Design", "Web Development", "AI Workflow"],
+    skills: ["NestJS", "Dokploy & Docker", "PostgreSQL & Redis", "Cloudflare & Traefik", "MCP Server"],
   },
 ]
 
