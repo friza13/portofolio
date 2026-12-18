@@ -12,7 +12,7 @@ const projectsData = [
     title: "EGCloud (CaaS Platform)",
     description:
       "Backend control-plane & orchestrator platform Container-as-a-Service (PaaS) multi-tenant yang memungkinkan deploy aplikasi dan managed database 1-klik via Dokploy API, lengkap dengan subdomain HTTPS otomatis (Cloudflare + Traefik), backup SeaweedFS S3, billing PAYG, dan MCP server untuk integrasi AI.",
-    image: "/img/server.png",
+    image: "/img/egcloud.png",
     technologies: [
       "NestJS 11",
       "Prisma 7",
@@ -30,6 +30,66 @@ const projectsData = [
   },
   {
     id: 2,
+    title: "Litera — EPUB Novel Reader",
+    description:
+      "Platform pembaca novel EPUB berbasis Next.js 16 dan MySQL/MariaDB (Drizzle ORM) dengan autentikasi JWT httpOnly cookie, manajemen admin EPUB, image caching di disk, serta sinkronisasi progres baca lintas perangkat.",
+    image: "/img/litera.png",
+    technologies: ["Next.js 16", "React 19", "TypeScript", "Drizzle ORM", "MySQL"],
+    contributors: 1,
+    githubUrl: "",
+    demoUrl: "https://litera.prizftm.my.id",
+    contributorsPhoto: ["/img/friza.jpg"],
+  },
+  {
+    id: 3,
+    title: "ZK Drive (Arciva)",
+    description:
+      "Zero-Knowledge Cloud Storage dengan enkripsi hibrid sisi klien menggunakan Go WebAssembly (crypto.wasm) di Web Worker (Argon2id, HKDF-SHA-256, X25519, ChaCha20-Poly1305), Go Fiber REST API, PostgreSQL, dan MinIO S3.",
+    image: "/img/zk-cloud.png",
+    technologies: ["Go Fiber", "WebAssembly", "ChaCha20-Poly1305", "X25519", "PostgreSQL", "MinIO S3"],
+    contributors: 1,
+    githubUrl: "https://github.com/friza13/zk-cloud-storage",
+    demoUrl: "",
+    contributorsPhoto: ["/img/friza.jpg"],
+  },
+  {
+    id: 4,
+    title: "BE Armada Distribution System",
+    description:
+      "Layanan Backend API & Realtime WebSocket Gateway untuk sistem manajemen distribusi barang (Armada) berarsitektur polyrepo, melayani aplikasi web admin serta aplikasi mobile owner dan driver.",
+    image: "/img/armada-be.png",
+    technologies: ["Backend API", "WebSocket", "PostgreSQL", "PostGIS", "Redis", "Docker"],
+    contributors: 1,
+    githubUrl: "https://github.com/friza13/be-distribution-system-armada",
+    demoUrl: "",
+    contributorsPhoto: ["/img/friza.jpg"],
+  },
+  {
+    id: 5,
+    title: "Novel Translator CLI",
+    description:
+      "Pipeline translasi Web Novel & Light Novel multibahasa berbasis Python CLI & TUI interaktif dengan database SQLite terpusat, kaskade 3-Tier LLM Fallback + Circuit Breaker, glosarium otomatis, dan perakitan EPUB/TXT.",
+    image: "/img/tl-cli-tui.png",
+    technologies: ["Python", "CLI / TUI", "SQLite", "LLM Fallback", "EPUB"],
+    contributors: 1,
+    githubUrl: "https://github.com/friza13/novel-translator-cli",
+    demoUrl: "",
+    contributorsPhoto: ["/img/friza.jpg"],
+  },
+  {
+    id: 6,
+    title: "Anjem Backend API",
+    description:
+      "Backend API layanan antar-jemput berbasis Go dengan PostgreSQL dan Redis, dilengkapi autentikasi JWT berbasis peran, pengelolaan order & tarif, migrasi SQL terstruktur, dan deployment Docker.",
+    image: "/img/anjem-be.png",
+    technologies: ["Go", "PostgreSQL", "Redis", "JWT", "Docker"],
+    contributors: 1,
+    githubUrl: "",
+    demoUrl: "",
+    contributorsPhoto: ["/img/friza.jpg"],
+  },
+  {
+    id: 7,
     title: "EDUBOT",
     description:
       "Aplikasi desktop AI untuk Linux yang membantu pengguna memahami kode, membuat skrip, dan memberikan bantuan terminal dengan teknologi ChatGPT, Gemini, dan DeepSeek.",
@@ -41,7 +101,7 @@ const projectsData = [
     contributorsPhoto: ["/img/friza.jpg"],
   },
   {
-    id: 3,
+    id: 8,
     title: "Monitoring Server",
     description:
       "Aplikasi monitoring server berbasis Node.js yang menampilkan informasi status sistem secara real-time melalui dashboard web yang interaktif.",
@@ -53,7 +113,7 @@ const projectsData = [
     contributorsPhoto: ["/img/friza.jpg", "/img/zikri.jpg"],
   },
   {
-    id: 4,
+    id: 9,
     title: "Suga Server",
     description:
       "Server pribadi yang menyediakan berbagai layanan seperti web server, file sharing, dan aplikasi web dengan teknologi Docker, Nginx, Samba, Node.js, React, MySQL, dan PHP.",
@@ -65,7 +125,7 @@ const projectsData = [
     contributorsPhoto: ["/img/friza.jpg", "/img/zikri.jpg"],
   },
   {
-    id: 5,
+    id: 10,
     title: "Mishell EDU",
     description:
       "Custom shell untuk Linux yang ditulis dalam C. Dilengkapi integrasi Google Gemini AI untuk menerjemahkan bahasa manusia menjadi perintah terminal, serta fitur monitoring sistem dan utilitas jaringan.",
@@ -77,7 +137,7 @@ const projectsData = [
     contributorsPhoto: ["/img/friza.jpg", "/img/zikri.jpg"],
   },
   {
-    id: 6,
+    id: 11,
     title: "System Zakat",
     description:
       "Aplikasi manajemen zakat berbasis Laravel yang memudahkan pencatatan, penghitungan, dan distribusi zakat secara digital, lengkap dengan fitur laporan dan konversi zakat uang ke beras sesuai standar.",
@@ -89,7 +149,7 @@ const projectsData = [
     contributorsPhoto: ["/img/friza.jpg", "/img/zikri.jpg", "/img/dea.jpg"],
   },
   {
-    id: 7,
+    id: 12,
     title: "EduWord",
     description:
       "Aplikasi pengolah kata mirip Microsoft Word untuk Linux, dibuat dengan C++ dan Qt, mendukung pemformatan teks, pengelolaan dokumen, dan pencetakan.",
