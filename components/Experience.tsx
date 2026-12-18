@@ -13,9 +13,9 @@ const experiencesData = [
     period: "Mei – Juli 2026",
     location: "Tasikmalaya, Jawa Barat",
     highlights: [
-      "Membangun backend API platform Container-as-a-Service (EGCloud) multi-tenant dengan NestJS 11, Prisma 7, PostgreSQL, Redis, dan BullMQ untuk orkestrasi deployment 1-klik via Dokploy API (template, Docker image, dan repo Git).",
-      "Mengotomasi provisioning subdomain HTTPS (Cloudflare + Traefik), custom domain, sistem billing PAYG (Duitku), serta backup/restore volume (SeaweedFS).",
-      "Mengembangkan @egcloud/mcp (MCP server berbasis TypeScript) agar asisten AI dapat memantau log/metrik, mengelola lifecycle, dan men-deploy layanan secara aman via scoped API token.",
+      "Merancang dan membangun backend control-plane Container-as-a-Service (EGCloud) multi-tenant dengan 26 modul NestJS 11, 44 model Prisma 7 (PostgreSQL), Redis/BullMQ, dan 295 endpoint REST untuk orkestrasi 5 tipe deployment 1-klik via Dokploy REST API (template, Docker image, Git, GitHub App, dan Managed Database).",
+      "Mengotomasi edge routing & SSL (Cloudflare proxied/CF-for-SaaS + Traefik), backup volume & build-log ke SeaweedFS S3, sistem billing PAYG (Duitku), serta notifikasi email (Brevo SMTP).",
+      "Mengembangkan @egcloud/mcp (MCP server TypeScript) dengan autentikasi PAT scoped dan spend-cap agar AI client dapat memantau log/metrik dan mengelola deployment secara aman.",
     ],
     skills: ["NestJS", "Dokploy & Docker", "PostgreSQL & Redis", "Cloudflare & Traefik", "MCP Server"],
   },

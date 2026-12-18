@@ -8,6 +8,27 @@ import SectionHeading from "./SectionHeading"
 const projectsData = [
   {
     id: 1,
+    title: "EGCloud (CaaS Platform)",
+    description:
+      "Backend control-plane & orchestrator platform Container-as-a-Service (PaaS) multi-tenant yang memungkinkan deploy aplikasi dan managed database 1-klik via Dokploy API, lengkap dengan subdomain HTTPS otomatis (Cloudflare + Traefik), backup SeaweedFS S3, billing PAYG, dan MCP server untuk integrasi AI.",
+    image: "/img/server.png",
+    technologies: [
+      "NestJS 11",
+      "Prisma 7",
+      "PostgreSQL",
+      "Redis & BullMQ",
+      "Dokploy",
+      "Cloudflare & Traefik",
+      "SeaweedFS",
+      "MCP",
+    ],
+    contributors: 1,
+    githubUrl: "",
+    demoUrl: "https://egcloud.id",
+    contributorsPhoto: ["/img/friza.jpg"],
+  },
+  {
+    id: 2,
     title: "EDUBOT",
     description:
       "Aplikasi desktop AI untuk Linux yang membantu pengguna memahami kode, membuat skrip, dan memberikan bantuan terminal dengan teknologi ChatGPT, Gemini, dan DeepSeek.",
@@ -19,7 +40,7 @@ const projectsData = [
     contributorsPhoto: ["/img/friza.jpg"],
   },
   {
-    id: 2,
+    id: 3,
     title: "Monitoring Server",
     description:
       "Aplikasi monitoring server berbasis Node.js yang menampilkan informasi status sistem secara real-time melalui dashboard web yang interaktif.",
@@ -31,7 +52,7 @@ const projectsData = [
     contributorsPhoto: ["/img/friza.jpg", "/img/zikri.jpg"],
   },
   {
-    id: 3,
+    id: 4,
     title: "Suga Server",
     description:
       "Server pribadi yang menyediakan berbagai layanan seperti web server, file sharing, dan aplikasi web dengan teknologi Docker, Nginx, Samba, Node.js, React, MySQL, dan PHP.",
@@ -43,7 +64,7 @@ const projectsData = [
     contributorsPhoto: ["/img/friza.jpg", "/img/zikri.jpg"],
   },
   {
-    id: 4,
+    id: 5,
     title: "Mishell EDU",
     description:
       "Custom shell untuk Linux yang ditulis dalam C. Dilengkapi integrasi Google Gemini AI untuk menerjemahkan bahasa manusia menjadi perintah terminal, serta fitur monitoring sistem dan utilitas jaringan.",
@@ -55,7 +76,7 @@ const projectsData = [
     contributorsPhoto: ["/img/friza.jpg", "/img/zikri.jpg"],
   },
   {
-    id: 5,
+    id: 6,
     title: "System Zakat",
     description:
       "Aplikasi manajemen zakat berbasis Laravel yang memudahkan pencatatan, penghitungan, dan distribusi zakat secara digital, lengkap dengan fitur laporan dan konversi zakat uang ke beras sesuai standar.",
@@ -67,7 +88,7 @@ const projectsData = [
     contributorsPhoto: ["/img/friza.jpg", "/img/zikri.jpg", "/img/dea.jpg"],
   },
   {
-    id: 6,
+    id: 7,
     title: "EduWord",
     description:
       "Aplikasi pengolah kata mirip Microsoft Word untuk Linux, dibuat dengan C++ dan Qt, mendukung pemformatan teks, pengelolaan dokumen, dan pencetakan.",
