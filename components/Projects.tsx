@@ -83,10 +83,10 @@ const projectsData = [
       "Backend API layanan antar-jemput berbasis Go dengan PostgreSQL dan Redis, dilengkapi autentikasi JWT berbasis peran, pengelolaan order & tarif, migrasi SQL terstruktur, dan deployment Docker.",
     image: "/img/anjem-be.png",
     technologies: ["Go", "PostgreSQL", "Redis", "JWT", "Docker"],
-    contributors: 1,
+    contributors: 2,
     githubUrl: "",
     demoUrl: "",
-    contributorsPhoto: ["/img/friza.jpg"],
+    contributorsPhoto: ["/img/friza.jpg", "/img/zikri.jpg"],
   },
   {
     id: 7,
