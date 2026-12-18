@@ -20,9 +20,24 @@ const socials = [
 ]
 
 const stats = [
-  { value: "2+", label: "Sertifikasi Pro" },
-  { value: "6+", label: "Proyek" },
+  { value: "8+", label: "Sertifikasi" },
+  { value: "12+", label: "Proyek" },
   { value: "3.7", label: "IPK / 4.00" },
+]
+
+const techStack = [
+  "Linux",
+  "Docker",
+  "NestJS",
+  "Go",
+  "PostgreSQL",
+  "Redis",
+  "Cloudflare",
+  "Traefik",
+  "Next.js",
+  "TypeScript",
+  "MikroTik",
+  "Red Hat",
 ]
 
 const Hero = () => {
@@ -39,7 +54,7 @@ const Hero = () => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-16">
+    <section id="hero" className="relative min-h-screen flex flex-col justify-between overflow-hidden pt-28">
       {/* Background */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-grid mask-radial-faded opacity-70" />
@@ -47,7 +62,7 @@ const Hero = () => {
         <div className="glow-blob absolute top-40 right-0 h-96 w-96 rounded-full bg-violet-500/20" />
       </div>
 
-      <div className="container mx-auto max-w-6xl px-6 grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-8 items-center">
+      <div className="container mx-auto my-auto max-w-6xl px-6 py-8 grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-8 items-center">
         {/* Left — text */}
         <div className="text-center lg:text-left">
           {/* Status badge */}
@@ -184,8 +199,21 @@ const Hero = () => {
             {/* Glow behind */}
             <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-indigo-500/30 to-violet-500/20 blur-2xl" />
 
+            {/* Orbiting Tech Ring */}
+            <motion.div
+              aria-hidden="true"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 28, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
+              className="pointer-events-none absolute -inset-7 rounded-full border border-dashed border-primary/25"
+            >
+              <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-400 shadow-[0_0_12px_rgba(129,140,248,0.9)]" />
+              <span className="absolute right-0 top-1/2 h-2 w-2 -translate-y-1/2 translate-x-1/2 rounded-full bg-violet-400 shadow-[0_0_10px_rgba(167,139,250,0.9)]" />
+              <span className="absolute bottom-0 left-1/2 h-2.5 w-2.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
+              <span className="absolute left-0 top-1/2 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.9)]" />
+            </motion.div>
+
             {/* Photo card */}
-            <div className="border-glow relative rounded-3xl border border-border surface p-3">
+            <div className="border-glow relative z-10 rounded-3xl border border-border surface p-3">
               <div className="relative aspect-square overflow-hidden rounded-2xl">
                 <Image
                   src="/img/friza.jpg"
@@ -214,14 +242,14 @@ const Hero = () => {
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 5, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-              className="absolute -left-4 top-10 surface rounded-xl px-3 py-2 text-xs font-mono shadow-lg"
+              className="absolute -left-4 top-10 z-20 surface rounded-xl px-3 py-2 text-xs font-mono shadow-lg"
             >
               <span className="text-primary">●</span> Red Hat Certified
             </motion.div>
             <motion.div
               animate={{ y: [0, 10, 0] }}
               transition={{ duration: 6, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-              className="absolute -right-3 bottom-16 surface rounded-xl px-3 py-2 text-xs font-mono shadow-lg"
+              className="absolute -right-3 bottom-16 z-20 surface rounded-xl px-3 py-2 text-xs font-mono shadow-lg"
             >
               <span className="text-violet-400">◆</span> MTCNA
             </motion.div>
@@ -229,27 +257,55 @@ const Hero = () => {
         </motion.div>
       </div>
 
-      {/* Stats strip */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8, duration: 0.6 }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:flex items-center gap-8"
-      >
-        {stats.map((s) => (
-          <div key={s.label} className="text-center">
-            <div className="font-mono text-xl font-bold text-gradient">{s.value}</div>
-            <div className="text-xs text-muted-foreground">{s.label}</div>
-          </div>
-        ))}
-        <button
-          onClick={() => scrollTo("projects")}
-          aria-label="Scroll ke bawah"
-          className="ml-4 flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-primary animate-float"
+      {/* Bottom Stats & Infinite Tech Marquee */}
+      <div className="w-full">
+        {/* Stats strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.6 }}
+          className="mx-auto mb-6 hidden lg:flex items-center justify-center gap-8"
         >
-          <ArrowDown className="h-4 w-4" />
-        </button>
-      </motion.div>
+          {stats.map((s) => (
+            <div key={s.label} className="text-center">
+              <div className="font-mono text-xl font-bold text-gradient">{s.value}</div>
+              <div className="text-xs text-muted-foreground">{s.label}</div>
+            </div>
+          ))}
+          <button
+            onClick={() => scrollTo("projects")}
+            aria-label="Scroll ke bawah"
+            className="ml-4 flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-primary animate-float"
+          >
+            <ArrowDown className="h-4 w-4" />
+          </button>
+        </motion.div>
+
+        {/* Infinite Tech Marquee */}
+        <div
+          className="relative w-full overflow-hidden border-y border-border/60 bg-secondary/20 py-3.5 backdrop-blur-sm"
+          style={{
+            WebkitMaskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
+            maskImage: "linear-gradient(to right, transparent, #000 10%, #000 90%, transparent)",
+          }}
+        >
+          <motion.div
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 28, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
+            className="flex w-max items-center gap-4"
+          >
+            {[...techStack, ...techStack].map((tech, idx) => (
+              <span
+                key={`${tech}-${idx}`}
+                className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-background/60 px-4 py-1.5 font-mono text-xs text-muted-foreground whitespace-nowrap"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-primary/80" />
+                {tech}
+              </span>
+            ))}
+          </motion.div>
+        </div>
+      </div>
     </section>
   )
 }

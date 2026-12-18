@@ -5,10 +5,15 @@ import { ChevronDown, ChevronUp, ExternalLink, Github, Users } from "lucide-reac
 import Image from "next/image"
 import { useState } from "react"
 import SectionHeading from "./SectionHeading"
+import SpotlightTiltCard from "./SpotlightTiltCard"
+
+const categories = ["Semua", "Backend & Infra", "AI & CLI", "Web & Desktop"] as const
+type Category = (typeof categories)[number]
 
 const projectsData = [
   {
     id: 1,
+    category: "Backend & Infra" as const,
     title: "EGCloud (CaaS Platform)",
     description:
       "Backend control-plane & orchestrator platform Container-as-a-Service (PaaS) multi-tenant yang memungkinkan deploy aplikasi dan managed database 1-klik via Dokploy API, lengkap dengan subdomain HTTPS otomatis (Cloudflare + Traefik), backup SeaweedFS S3, billing PAYG, dan MCP server untuk integrasi AI.",
@@ -30,6 +35,7 @@ const projectsData = [
   },
   {
     id: 2,
+    category: "Web & Desktop" as const,
     title: "Litera — EPUB Novel Reader",
     description:
       "Platform pembaca novel EPUB berbasis Next.js 16 dan MySQL/MariaDB (Drizzle ORM) dengan autentikasi JWT httpOnly cookie, manajemen admin EPUB, image caching di disk, serta sinkronisasi progres baca lintas perangkat.",
@@ -42,6 +48,7 @@ const projectsData = [
   },
   {
     id: 3,
+    category: "Backend & Infra" as const,
     title: "ZK Drive (Arciva)",
     description:
       "Zero-Knowledge Cloud Storage dengan enkripsi hibrid sisi klien menggunakan Go WebAssembly (crypto.wasm) di Web Worker (Argon2id, HKDF-SHA-256, X25519, ChaCha20-Poly1305), Go Fiber REST API, PostgreSQL, dan MinIO S3.",
@@ -54,6 +61,7 @@ const projectsData = [
   },
   {
     id: 4,
+    category: "Backend & Infra" as const,
     title: "BE Armada Distribution System",
     description:
       "Layanan Backend API & Realtime WebSocket Gateway untuk sistem manajemen distribusi barang (Armada) berarsitektur polyrepo, melayani aplikasi web admin serta aplikasi mobile owner dan driver.",
@@ -66,6 +74,7 @@ const projectsData = [
   },
   {
     id: 5,
+    category: "AI & CLI" as const,
     title: "Novel Translator CLI",
     description:
       "Pipeline translasi Web Novel & Light Novel multibahasa berbasis Python CLI & TUI interaktif dengan database SQLite terpusat, kaskade 3-Tier LLM Fallback + Circuit Breaker, glosarium otomatis, dan perakitan EPUB/TXT.",
@@ -78,6 +87,7 @@ const projectsData = [
   },
   {
     id: 6,
+    category: "Backend & Infra" as const,
     title: "Anjem Backend API",
     description:
       "Backend API layanan antar-jemput berbasis Go dengan PostgreSQL dan Redis, dilengkapi autentikasi JWT berbasis peran, pengelolaan order & tarif, migrasi SQL terstruktur, dan deployment Docker.",
@@ -90,6 +100,7 @@ const projectsData = [
   },
   {
     id: 7,
+    category: "AI & CLI" as const,
     title: "EDUBOT",
     description:
       "Aplikasi desktop AI untuk Linux yang membantu pengguna memahami kode, membuat skrip, dan memberikan bantuan terminal dengan teknologi ChatGPT, Gemini, dan DeepSeek.",
@@ -102,6 +113,7 @@ const projectsData = [
   },
   {
     id: 8,
+    category: "Backend & Infra" as const,
     title: "Monitoring Server",
     description:
       "Aplikasi monitoring server berbasis Node.js yang menampilkan informasi status sistem secara real-time melalui dashboard web yang interaktif.",
@@ -114,6 +126,7 @@ const projectsData = [
   },
   {
     id: 9,
+    category: "Backend & Infra" as const,
     title: "Suga Server",
     description:
       "Server pribadi yang menyediakan berbagai layanan seperti web server, file sharing, dan aplikasi web dengan teknologi Docker, Nginx, Samba, Node.js, React, MySQL, dan PHP.",
@@ -126,6 +139,7 @@ const projectsData = [
   },
   {
     id: 10,
+    category: "AI & CLI" as const,
     title: "Mishell EDU",
     description:
       "Custom shell untuk Linux yang ditulis dalam C. Dilengkapi integrasi Google Gemini AI untuk menerjemahkan bahasa manusia menjadi perintah terminal, serta fitur monitoring sistem dan utilitas jaringan.",
@@ -138,6 +152,7 @@ const projectsData = [
   },
   {
     id: 11,
+    category: "Web & Desktop" as const,
     title: "System Zakat",
     description:
       "Aplikasi manajemen zakat berbasis Laravel yang memudahkan pencatatan, penghitungan, dan distribusi zakat secara digital, lengkap dengan fitur laporan dan konversi zakat uang ke beras sesuai standar.",
@@ -150,6 +165,7 @@ const projectsData = [
   },
   {
     id: 12,
+    category: "Web & Desktop" as const,
     title: "EduWord",
     description:
       "Aplikasi pengolah kata mirip Microsoft Word untuk Linux, dibuat dengan C++ dan Qt, mendukung pemformatan teks, pengelolaan dokumen, dan pencetakan.",
@@ -167,8 +183,16 @@ const isRealUrl = (url: string) =>
   Boolean(url) && !/^https?:\/\/(www\.)?(demo\.com|github\.com)\/?$/.test(url)
 
 const Projects = () => {
+  const [activeCategory, setActiveCategory] = useState<Category>("Semua")
   const [showAll, setShowAll] = useState(false)
-  const visibleProjects = showAll ? projectsData : projectsData.slice(0, 6)
+
+  const filteredProjects =
+    activeCategory === "Semua"
+      ? projectsData
+      : projectsData.filter((p) => p.category === activeCategory)
+
+  const visibleProjects =
+    activeCategory === "Semua" && !showAll ? filteredProjects.slice(0, 6) : filteredProjects
 
   return (
     <section id="projects" className="relative py-24 sm:py-32">
@@ -179,21 +203,46 @@ const Projects = () => {
           description="Pilihan proyek yang menunjukkan keahlian lintas teknologi — dari infrastruktur Linux & jaringan hingga aplikasi desktop dan web."
         />
 
+        {/* Category Filter Tabs */}
+        <div className="mb-10 flex flex-wrap items-center justify-center gap-2">
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${
+                  isActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="projectFilterPill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 shadow-md shadow-indigo-500/25"
+                  />
+                )}
+                <span className="relative z-10">{cat}</span>
+              </button>
+            )
+          })}
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {visibleProjects.map((project) => {
             const hasRepo = isRealUrl(project.githubUrl)
             const hasDemo = isRealUrl(project.demoUrl)
 
             return (
-              <motion.article
-                key={project.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.35 }}
-                whileHover={{ y: -6 }}
-                className="border-glow group relative flex flex-col overflow-hidden rounded-2xl border border-border surface"
-              >
+              <SpotlightTiltCard key={project.id} className="h-full rounded-2xl">
+                <motion.article
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.35 }}
+                  className="border-glow group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border surface"
+                >
                 {/* Image */}
                 <div className="relative aspect-video overflow-hidden">
                   <Image
@@ -274,11 +323,12 @@ const Projects = () => {
                   </div>
                 </div>
               </motion.article>
+              </SpotlightTiltCard>
             )
           })}
         </div>
 
-        {projectsData.length > 6 && (
+        {activeCategory === "Semua" && projectsData.length > 6 && (
           <div className="mt-10 flex justify-center">
             <button
               type="button"
