@@ -7,13 +7,14 @@ import SectionHeading from "./SectionHeading"
 const experiencesData = [
   {
     id: 1,
-    position: "Coming Soon",
-    company: "Coming Soon",
-    type: "Coming Soon",
-    period: "Coming Soon",
-    location: "Coming Soon",
-    description: "Coming Soon",
-    skills: ["Coming Soon"],
+    position: "Software Developer Intern (Magang)",
+    company: "PT. Exempli Gratia Indonesia (EGDev)",
+    type: "Magang • 40+ Hari Kerja",
+    period: "Mei – Juli 2026 (2+ Bulan)",
+    location: "Tasikmalaya, Jawa Barat",
+    description:
+      "Menjalani program magang selama lebih dari 2 bulan (40+ hari kerja) di software house PT. Exempli Gratia Indonesia (egdev.id). Berkontribusi pada perancangan antarmuka aplikasi, pengembangan fungsionalitas aplikasi web, serta pemanfaatan AI dalam pengembangan produk digital (Nilai Akhir Evaluasi: 89,54).",
+    skills: ["UI/UX & Antarmuka", "Web Development", "Pengembangan Aplikasi", "Pemanfaatan AI"],
   },
 ]
 

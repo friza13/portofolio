@@ -8,6 +8,24 @@ import SectionHeading from "./SectionHeading"
 const certificationsData = [
   {
     id: 1,
+    name: "Siswa Tersertifikasi Gemini (Universitas)",
+    issuer: "Google for Education",
+    issueDate: "September 2026",
+    expiryDate: "2029",
+    logo: "/img/gemini_cert.png",
+    credentialUrl: "/certs/sertifikat-gemini-student.pdf",
+  },
+  {
+    id: 2,
+    name: "Sertifikat Magang — PT. Exempli Gratia Indonesia",
+    issuer: "PT. Exempli Gratia Indonesia (EGDev)",
+    issueDate: "Juli 2026",
+    expiryDate: "Selamanya",
+    logo: "/img/magang_egdev.png",
+    credentialUrl: "/certs/sertifikat-magang-egdev.pdf",
+  },
+  {
+    id: 3,
     name: "MikroTik Certified Network Associate (MTCNA)",
     issuer: "MikroTik",
     issueDate: "Maret 2025",
@@ -16,7 +34,7 @@ const certificationsData = [
     credentialUrl: "https://mikrotik.com/training/certificates/c464994c30231180b9ce",
   },
   {
-    id: 2,
+    id: 4,
     name: "Red Hat System Administration I (RH124)",
     issuer: "Red Hat",
     issueDate: "Januari 2025",
@@ -25,7 +43,7 @@ const certificationsData = [
     credentialUrl: "https://drive.google.com/file/d/1GXVB2uL866yeVdwtnxinbx64o6P4xK8c/view?usp=sharing",
   },
   {
-    id: 3,
+    id: 5,
     name: "Web Programming — Pelatihan IT Bootcamp",
     issuer: "Pelatihan IT Bootcamp",
     issueDate: "Juni 2024",
@@ -34,7 +52,7 @@ const certificationsData = [
     credentialUrl: "https://drive.google.com/file/d/1k7oeXzLmFkbnDIWyiRhS6xPWuLwbsF-1/view?usp=sharing",
   },
   {
-    id: 4,
+    id: 6,
     name: "C++ cho người mới bắt đầu",
     issuer: "CodeLearn",
     issueDate: "September 2024",
@@ -43,7 +61,7 @@ const certificationsData = [
     credentialUrl: "https://drive.google.com/file/d/1zOtRKsrrc51tGqLr6HdaH96ENMcUwDkr/view?usp=sharing",
   },
   {
-    id: 5,
+    id: 7,
     name: "Seminar Nasional ICONIC IT 2024",
     issuer: "HMIF UNSIL",
     issueDate: "September 2024",
@@ -52,7 +70,7 @@ const certificationsData = [
     credentialUrl: "https://drive.google.com/file/d/1rWuuhjTgcM2iz4mTag4D_yOJ2yhH7sm3/view?usp=sharing",
   },
   {
-    id: 6,
+    id: 8,
     name: "Augmented Reality",
     issuer: "HMIF UNSIL",
     issueDate: "Mei 2022",
