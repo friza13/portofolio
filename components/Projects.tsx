@@ -47,10 +47,10 @@ const projectsData = [
       "Zero-Knowledge Cloud Storage dengan enkripsi hibrid sisi klien menggunakan Go WebAssembly (crypto.wasm) di Web Worker (Argon2id, HKDF-SHA-256, X25519, ChaCha20-Poly1305), Go Fiber REST API, PostgreSQL, dan MinIO S3.",
     image: "/img/zk-cloud.png",
     technologies: ["Go Fiber", "WebAssembly", "ChaCha20-Poly1305", "X25519", "PostgreSQL", "MinIO S3"],
-    contributors: 1,
+    contributors: 2,
     githubUrl: "https://github.com/friza13/zk-cloud-storage",
     demoUrl: "",
-    contributorsPhoto: ["/img/friza.jpg"],
+    contributorsPhoto: ["/img/friza.jpg", "/img/zikri.jpg"],
   },
   {
     id: 4,
