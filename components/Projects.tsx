@@ -1,8 +1,9 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { ExternalLink, Github, Users } from "lucide-react"
+import { ChevronDown, ChevronUp, ExternalLink, Github, Users } from "lucide-react"
 import Image from "next/image"
+import { useState } from "react"
 import SectionHeading from "./SectionHeading"
 
 const projectsData = [
@@ -116,6 +117,9 @@ const cardVariants = {
 }
 
 const Projects = () => {
+  const [showAll, setShowAll] = useState(false)
+  const visibleProjects = showAll ? projectsData : projectsData.slice(0, 6)
+
   return (
     <section id="projects" className="relative py-24 sm:py-32">
       <div className="container mx-auto max-w-6xl px-6">
@@ -132,7 +136,7 @@ const Projects = () => {
           viewport={{ once: true, margin: "-60px" }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {projectsData.map((project) => {
+          {visibleProjects.map((project) => {
             const hasRepo = isRealUrl(project.githubUrl)
             const hasDemo = isRealUrl(project.demoUrl)
 
@@ -226,6 +230,28 @@ const Projects = () => {
             )
           })}
         </motion.div>
+
+        {projectsData.length > 6 && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-xl border border-border surface px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+            >
+              {showAll ? (
+                <>
+                  Tampilkan Lebih Sedikit
+                  <ChevronUp className="h-4 w-4" />
+                </>
+              ) : (
+                <>
+                  {`Lihat Semua Proyek (${projectsData.length})`}
+                  <ChevronDown className="h-4 w-4" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   )
